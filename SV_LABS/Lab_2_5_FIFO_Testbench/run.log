@@ -1,0 +1,25 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Dec 05, 2026 at 12:15:56 UTC
+xrun
+	-64bit
+	-sv
+	-f files.f
+		fifo.sv
+		test.sv
+	-top test
+	-l run.log
+	-licqueue
+Queuing for one of the following license(s) -
+  Xcelium_Single_Core (25.00) 1 copies ...
+Got license - Xcelium_Single_Core (25.00)
+Loading snapshot worklib.test:sv .................... Done
+SVSEED default: 1
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+First FIFO read: 00000010 (expected 00000010)
+Second FIFO read: 00000011 (expected 00000011)
+PASS: FIFO data and flags checked; writes=1050 reads=1049
+Simulation complete via $finish(1) at time 52065 NS + 0
+./test.sv:157         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Dec 05, 2026 at 12:16:26 UTC  (total: 00:00:30)

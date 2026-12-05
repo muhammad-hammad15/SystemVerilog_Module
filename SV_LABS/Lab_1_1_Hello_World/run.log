@@ -1,0 +1,22 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Dec 05, 2026 at 12:14:10 UTC
+xrun
+	-64bit
+	-sv
+	-f files.f
+		test.sv
+	-top test
+	-l run.log
+	-licqueue
+Queuing for one of the following license(s) -
+  Xcelium_Single_Core (25.00) 1 copies ...
+Got license - Xcelium_Single_Core (25.00)
+Loading snapshot worklib.test:sv .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+[10.000 ns] My First SystemVerilog Program
+PASS: Greeting task completed
+Simulation complete via $finish(1) at time 10 NS + 0
+./test.sv:15         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Dec 05, 2026 at 12:14:20 UTC  (total: 00:00:10)

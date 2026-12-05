@@ -1,0 +1,72 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Dec 05, 2026 at 12:38:24 UTC
+xrun
+	-64bit
+	-sv
+	-f files.f
+		memory_model.sv
+		parallel_memory.sv
+		test.sv
+	-top test
+	-access +rwc
+	-input waves.tcl
+	-licqueue
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		worklib.test:sv (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.memory_model:sv <0x5cee3679>
+			streams:   2, words:  1127
+		worklib.test:sv <0x3539d518>
+			streams:  14, words: 29988
+		worklib.parallel_memory:sv <0x649c656b>
+			streams:   2, words:  3749
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 3       3
+		Registers:              23      23
+		Scalar wires:            2       -
+		Expanded wires:        188       4
+		Vectored wires:          9       -
+		Always blocks:           5       2
+		Initial blocks:          1       1
+		Cont. assignments:       5       2
+		Pseudo assignments:     10       -
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.test:sv
+Queuing for one of the following license(s) -
+  Xcelium_Single_Core (25.00) 1 copies ...
+Got license - Xcelium_Single_Core (25.00)
+Loading snapshot worklib.test:sv .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> database -open waves -vcd -into waves.vcd -default
+Created default VCD database waves
+xcelium> probe -create test -all -depth all -database waves
+Created probe 1
+xcelium> run
+Read addr=0000 data=400000000001
+Read addr=3fff data=400000000002
+Read addr=4000 data=400000000003
+Read addr=7fff data=400000000004
+Read addr=8000 data=400000000005
+Read addr=bfff data=400000000006
+Read addr=c000 data=400000000007
+Read addr=ffff data=400000000008
+Read addr=ffff data=123456789abc
+Read addr=0000 data=400000000001
+Read addr=0000 data=400000000001
+Read addr=0100 data=000000000111
+Read addr=4100 data=000000000222
+Parallel bank 0: data=000000001000
+Parallel bank 1: data=000000001001
+Parallel bank 2: data=000000001002
+Parallel bank 3: data=000000001003
+PASS: Four banks, address mapping, strobe behavior, parallel access and read delay
+Simulation complete via $finish(1) at time 232017 PS + 0
+./test.sv:153         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Dec 05, 2026 at 12:38:30 UTC  (total: 00:00:06)

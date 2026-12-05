@@ -1,0 +1,4 @@
+#e1(05Dec2026:11:47:53): source ./xcelium.d/env.d/env.history.05Dec2026_11_47_53
+s1(05Dec2026:11:47:53):  xrun -64bit -sv -f files.f -top test -l run.log -licqueue 
+#e2(05Dec2026:12:15:36): source ./xcelium.d/env.d/env.history.05Dec2026_12_15_36
+s2(05Dec2026:12:15:36):  xrun -64bit -sv -f files.f -top test -l run.log -licqueue 

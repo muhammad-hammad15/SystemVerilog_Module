@@ -1,0 +1,8 @@
+#e1(05Dec2026:11:45:20): source ./xcelium.d/env.d/env.history.05Dec2026_11_45_20
+s1(05Dec2026:11:45:20):  xrun -64bit -sv -f files.f -top test -l run.log 
+#e2(05Dec2026:11:45:55): source ./xcelium.d/env.d/env.history.05Dec2026_11_45_55
+s2(05Dec2026:11:45:55):  xrun -64bit -sv -f files.f -top test -l run.log -licqueue 
+#e3(05Dec2026:12:15:15): source ./xcelium.d/env.d/env.history.05Dec2026_12_15_15
+s3(05Dec2026:12:15:15):  xrun -64bit -sv -f files.f -top test -l run.log -licqueue 
+#e4(05Dec2026:12:38:25): source ./xcelium.d/env.d/env.history.05Dec2026_12_38_25
+s4(05Dec2026:12:38:25):  xrun -64bit -sv -f files.f -top test -access +rwc -input waves.tcl -licqueue 

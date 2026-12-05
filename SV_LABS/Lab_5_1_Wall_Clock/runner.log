@@ -1,0 +1,20 @@
+TOOL:	xrun(64)	25.09-s008: Started on Dec 05, 2026 at 12:17:22 UTC
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+Queuing for one of the following license(s) -
+  Xcelium_Single_Core (25.00) 1 copies ...
+Got license - Xcelium_Single_Core (25.00)
+Loading snapshot worklib.test:sv .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+Wall clock: 23:59:57
+Wall clock: 23:59:58
+Wall clock: 23:59:59
+Wall clock: 00:00:00
+Wall clock: 00:00:01
+Wall clock: 12:35:00
+Wall clock: 13:00:00
+PASS: Wall clock seconds, minutes, hours and midnight rollover
+Simulation complete via $finish(1) at time 6000001 US + 0
+./test.sv:61         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Dec 05, 2026 at 12:17:52 UTC  (total: 00:00:30)

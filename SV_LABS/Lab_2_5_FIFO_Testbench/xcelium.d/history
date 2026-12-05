@@ -1,0 +1,8 @@
+//
+// File created by:  xrun
+// Do not modify this file
+
+s1::(05Dec2026:11:49:15):( xrun -64bit -sv -f files.f -top test -l run.log )&&(./xcelium.d/env.d/env.history.05Dec2026_11_49_15)
+s2::(05Dec2026:11:49:30):( xrun -64bit -sv -f files.f -top test -l run.log -licqueue )&&(./xcelium.d/env.d/env.history.05Dec2026_11_49_30)
+s3::(05Dec2026:12:15:56):( xrun -64bit -sv -f files.f -top test -l run.log -licqueue )&&(./xcelium.d/env.d/env.history.05Dec2026_12_15_56)
+s4::(05Dec2026:12:52:11):( xrun -64bit -sv -f files.f -top test -access +rwc -input waves.tcl -licqueue )&&(./xcelium.d/env.d/env.history.05Dec2026_12_52_11)

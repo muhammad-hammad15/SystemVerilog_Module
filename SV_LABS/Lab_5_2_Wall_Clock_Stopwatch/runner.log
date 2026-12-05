@@ -1,0 +1,36 @@
+TOOL:	xrun(64)	25.09-s008: Started on Dec 05, 2026 at 12:17:52 UTC
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+Queuing for one of the following license(s) -
+  Xcelium_Single_Core (25.00) 1 copies ...
+Got license - Xcelium_Single_Core (25.00)
+Loading snapshot worklib.test:sv .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+Wall clock: 23:59:55
+Stopwatch: 00:00:00, current lap: 00:00:00, completed laps: 0, running=0
+Wall clock: 23:59:57
+Stopwatch: 00:00:00, current lap: 00:00:00, completed laps: 0, running=0
+Wall clock: 00:00:00
+Stopwatch: 00:00:03, current lap: 00:00:03, completed laps: 0, running=1
+Lap 1: 00:00:03
+Wall clock: 00:00:00
+Stopwatch: 00:00:03, current lap: 00:00:00, completed laps: 1, running=1
+Lap 2: 00:00:02
+Wall clock: 00:00:02
+Stopwatch: 00:00:05, current lap: 00:00:00, completed laps: 2, running=1
+Wall clock: 00:00:07
+Stopwatch: 00:00:06, current lap: 00:00:01, completed laps: 2, running=0
+Wall clock: 00:00:09
+Stopwatch: 00:00:08, current lap: 00:00:03, completed laps: 2, running=1
+Lap 3: 00:00:03
+Wall clock: 00:00:09
+Stopwatch: 00:00:08, current lap: 00:00:00, completed laps: 3, running=1
+Wall clock: 00:00:09
+Stopwatch: 00:00:00, current lap: 00:00:00, completed laps: 0, running=0
+Wall clock: 00:00:10
+Stopwatch: 00:00:00, current lap: 00:00:00, completed laps: 0, running=0
+PASS: Wall clock, stopwatch start/stop/resume, lap timer, lap history and reset
+Simulation complete via $finish(1) at time 15000001 US + 0
+./test.sv:94         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Dec 05, 2026 at 12:18:22 UTC  (total: 00:00:30)

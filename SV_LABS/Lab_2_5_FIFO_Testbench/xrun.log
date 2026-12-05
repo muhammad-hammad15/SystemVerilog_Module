@@ -1,0 +1,52 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Dec 05, 2026 at 12:52:11 UTC
+xrun
+	-64bit
+	-sv
+	-f files.f
+		fifo.sv
+		test.sv
+	-top test
+	-access +rwc
+	-input waves.tcl
+	-licqueue
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		worklib.test:sv (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.fifo:sv <0x44f52b41>
+			streams:  12, words:  5339
+		worklib.test:sv <0x15407313>
+			streams:  16, words: 27950
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              24      24
+		Scalar wires:            9       -
+		Vectored wires:          2       -
+		Always blocks:           6       6
+		Initial blocks:          4       4
+		Cont. assignments:       2       4
+		Pseudo assignments:      6       -
+		Process Clocks:          3       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.test:sv
+Loading snapshot worklib.test:sv .................... Done
+SVSEED default: 1
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> database -open waves -vcd -into waves.vcd -default
+Created default VCD database waves
+xcelium> probe -create test -all -depth all -database waves
+Created probe 1
+xcelium> run
+First FIFO read: 00000010 (expected 00000010)
+Second FIFO read: 00000011 (expected 00000011)
+PASS: FIFO data and flags checked; writes=1050 reads=1049
+Simulation complete via $finish(1) at time 52065 NS + 0
+./test.sv:157         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Dec 05, 2026 at 12:52:11 UTC  (total: 00:00:00)

@@ -13,7 +13,7 @@ case "$SIM" in
     xrun)
         command -v xrun >/dev/null || { echo "Xcelium is not on PATH" >&2; exit 127; }
         rm -f run.log
-        xrun -64bit -sv -f files.f -top "$TOP" -l run.log
+        xrun -64bit -sv -f files.f -top "$TOP" -l run.log -licqueue
         ;;
     *) echo "Usage: bash run.sh [vcs|xrun]" >&2; exit 2 ;;
 esac

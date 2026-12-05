@@ -1,0 +1,32 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Dec 05, 2026 at 12:16:56 UTC
+xrun
+	-64bit
+	-sv
+	-f files.f
+		updown_ctr.sv
+		test.sv
+	-top test
+	-l run.log
+	-licqueue
+Queuing for one of the following license(s) -
+  Xcelium_Single_Core (25.00) 1 copies ...
+Got license - Xcelium_Single_Core (25.00)
+Loading snapshot worklib.test:sv .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+Count=0 (0x00000000)
+Count=500 (0x000001f4)
+Count=701 (0x000002bd)
+Count=701 (0x000002bd)
+Count=696 (0x000002b8)
+Count=0 (0x00000000)
+Count=4294967295 (0xffffffff)
+Count=1234 (0x000004d2)
+Count=1235 (0x000004d3)
+Count=0 (0x00000000)
+PASS: Up/down counter checked on 235 clock edges
+Simulation complete via $finish(1) at time 2360 NS + 0
+./test.sv:138         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Dec 05, 2026 at 12:17:22 UTC  (total: 00:00:26)

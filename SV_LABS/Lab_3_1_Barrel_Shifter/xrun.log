@@ -1,0 +1,51 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Dec 05, 2026 at 12:57:26 UTC
+xrun
+	-64bit
+	-sv
+	-f files.f
+		barrel_shifter_8bit.sv
+		barrel_shifter_32bit.sv
+		testbench.sv
+	-top testbench
+	-access +rwc
+	-input waves.tcl
+	-licqueue
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		worklib.testbench:sv (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.barrel_shifter_32bit:sv <0x6afdb4cf>
+			streams:   1, words:   868
+		worklib.barrel_shifter_8bit:sv <0x151e3b6c>
+			streams:   1, words:   749
+		worklib.testbench:sv <0x32d93754>
+			streams:  12, words: 12772
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                  Instances  Unique
+		Modules:                  3       3
+		Registers:               29      29
+		Vectored wires:           8       -
+		Always blocks:            2       2
+		Initial blocks:           4       4
+		Pseudo assignments:       6       -
+		Simulation timescale:  10ps
+	Writing initial simulation snapshot: worklib.testbench:sv
+Loading snapshot worklib.testbench:sv .................... Done
+SVSEED default: 1
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> database -open waves -vcd -into waves.vcd -default
+Created default VCD database waves
+xcelium> probe -create testbench -all -depth all -database waves
+Created probe 1
+xcelium> run
+PASS: 8-bit exhaustive checks=2048
+PASS: 32-bit directed/random checks=35310 invalid checks=31
+Simulation complete via $finish(1) at time 37389 NS + 0
+./testbench.sv:93         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Dec 05, 2026 at 12:57:27 UTC  (total: 00:00:01)

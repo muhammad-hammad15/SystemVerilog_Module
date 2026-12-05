@@ -14,7 +14,7 @@ passed=0
 failed=0
 for folder in "$ROOT"/Lab_*; do
     echo "Running $(basename "$folder")"
-    if bash "$folder/run.sh" "$SIM" > "$folder/runner.log" 2>&1; then
+    if bash "$folder/run.sh" "$SIM" 2>&1 | tee "$folder/runner.log"; then
         echo "PASS: $(basename "$folder")"
         passed=$((passed + 1))
     else

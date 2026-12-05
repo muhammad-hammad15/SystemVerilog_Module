@@ -1,0 +1,3 @@
+1796462240 /home/hammad/Work/SystemVerilog_Module/SV_LABS/Lab_3_1_Barrel_Shifter/testbench.sv
+1796462240 /home/hammad/Work/SystemVerilog_Module/SV_LABS/Lab_3_1_Barrel_Shifter/barrel_shifter_32bit.sv
+1796462240 /home/hammad/Work/SystemVerilog_Module/SV_LABS/Lab_3_1_Barrel_Shifter/barrel_shifter_8bit.sv

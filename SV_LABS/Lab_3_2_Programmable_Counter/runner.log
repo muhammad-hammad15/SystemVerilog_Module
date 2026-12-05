@@ -1,0 +1,13 @@
+TOOL:	xrun(64)	25.09-s008: Started on Dec 05, 2026 at 12:16:41 UTC
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+Queuing for one of the following license(s) -
+  Xcelium_Single_Core (25.00) 1 copies ...
+Got license - Xcelium_Single_Core (25.00)
+Loading snapshot worklib.test:sv .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+PASS: Programmable counter checks=70
+Simulation complete via $finish(1) at time 706 NS + 0
+./test.sv:91         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Dec 05, 2026 at 12:16:56 UTC  (total: 00:00:15)

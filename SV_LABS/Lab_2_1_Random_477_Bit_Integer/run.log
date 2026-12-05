@@ -1,0 +1,37 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Dec 05, 2026 at 12:14:20 UTC
+xrun
+	-64bit
+	-sv
+	-f files.f
+		test.sv
+	-top test
+	-l run.log
+	-licqueue
+Queuing for one of the following license(s) -
+  Xcelium_Single_Core (25.00) 1 copies ...
+Got license - Xcelium_Single_Core (25.00)
+Loading snapshot worklib.test:sv .................... Done
+SVSEED default: 1
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+Word 00 [bits 31:0] = 13606f06
+Word 01 [bits 63:32] = 8200f3ce
+Word 02 [bits 95:64] = d3d4eedc
+Word 03 [bits 127:96] = cc2fa8c1
+Word 04 [bits 159:128] = 12fbff16
+Word 05 [bits 191:160] = 26ede838
+Word 06 [bits 223:192] = 873b11e2
+Word 07 [bits 255:224] = 235248cc
+Word 08 [bits 287:256] = b1ba9b1f
+Word 09 [bits 319:288] = 9028815c
+Word 10 [bits 351:320] = 6d6e38ff
+Word 11 [bits 383:352] = ead3d20f
+Word 12 [bits 415:384] = cce8ac5d
+Word 13 [bits 447:416] = ed02330f
+Word 14 [bits 476:448, padded] = 12dffcdd
+PASS: Generated and printed all 477 bits
+Simulation complete via $finish(1) at time 0 FS + 0
+./test.sv:39         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Dec 05, 2026 at 12:14:50 UTC  (total: 00:00:30)
