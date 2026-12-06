@@ -1,0 +1,9 @@
+sim/xcelium.d/
+sim/xrun.history
+sim/xrun.log
+sim/simv*
+sim/csrc/
+sim/work/
+sim/transcript
+sim/vsim.wlf
+sim/axi_interconnect.vcd
