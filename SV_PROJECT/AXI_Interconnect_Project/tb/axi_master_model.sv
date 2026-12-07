@@ -2,6 +2,7 @@
 class axi_master_model;
   virtual axi_master_if connected_interface;
   int master_number;
+  int unsigned write_response_checks=0, read_data_checks=0;
   // Save the interface handle and the master number used in error messages.
   function new(virtual axi_master_if interface_handle, int number);
     connected_interface=interface_handle;
@@ -86,8 +87,12 @@ class axi_master_model;
     connected_interface.BREADY=1;
     do begin @(posedge connected_interface.ACLK);
     end while (!connected_interface.BVALID);
+    $display("CHECK_INFO [%0.3f ns] M%0d B expected BID=%h BRESP=%b actual BID=%h BRESP=%b result=%s",
+             $realtime,master_number,expected_id,expected_response,connected_interface.BID,connected_interface.BRESP,
+             (connected_interface.BID !== expected_id || connected_interface.BRESP !== expected_response) ? "FAIL" : "PASS");
     if (connected_interface.BID !== expected_id || connected_interface.BRESP !== expected_response)
       $fatal(1,"M%0d B mismatch: ID %h/%h RESP %h/%h",master_number,connected_interface.BID,expected_id,connected_interface.BRESP,expected_response);
+    write_response_checks++;
     @(negedge connected_interface.ACLK);
     connected_interface.BREADY=0;
   endtask
@@ -97,8 +102,12 @@ class axi_master_model;
     connected_interface.RREADY=1;
     do begin @(posedge connected_interface.ACLK);
     end while (!connected_interface.RVALID);
+    $display("CHECK_INFO [%0.3f ns] M%0d R expected RID=%h RDATA=%08h RLAST=%b actual RID=%h RDATA=%08h RLAST=%b result=%s",
+             $realtime,master_number,expected_id,expected_data,expected_last,connected_interface.RID,connected_interface.RDATA,connected_interface.RLAST,
+             (connected_interface.RID !== expected_id || connected_interface.RDATA !== expected_data || connected_interface.RLAST !== expected_last) ? "FAIL" : "PASS");
     if (connected_interface.RID !== expected_id || connected_interface.RDATA !== expected_data || connected_interface.RLAST !== expected_last)
       $fatal(1,"M%0d R mismatch: ID %h/%h DATA %h/%h LAST %b/%b",master_number,connected_interface.RID,expected_id,connected_interface.RDATA,expected_data,connected_interface.RLAST,expected_last);
+    read_data_checks++;
     @(negedge connected_interface.ACLK);
     connected_interface.RREADY=0;
   endtask
@@ -122,3 +131,4 @@ class axi_master_model;
       receive_and_check_read_data(transaction_id,first_data+((burst_type==FIXED)?0:word_type'(beat_number)),beat_number==number_of_beats-1);
   endtask
 endclass
+

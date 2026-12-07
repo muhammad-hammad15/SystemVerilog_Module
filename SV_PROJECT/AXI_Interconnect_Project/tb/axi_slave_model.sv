@@ -64,6 +64,8 @@ class axi_slave_model;
   function void sample_slave_handshakes();
     if (connected_interface.BVALID && connected_interface.BREADY) write_response_pending=0;
     if (connected_interface.RVALID && connected_interface.RREADY) begin
+      $display("MEMORY_INFO [%0.3f ns] S%0d READ addr=%08h ID=%h DATA=%08h LAST=%b",
+               $realtime,read_address[31:30],read_address,connected_interface.RID,connected_interface.RDATA,connected_interface.RLAST);
       read_data_pending=0;
       remaining_read_beats--;
       if (remaining_read_beats == 0) read_in_progress=0;
@@ -89,10 +91,18 @@ class axi_slave_model;
       if (connected_interface.WLAST !== (remaining_write_beats == 1)) $fatal(1,"Slave WLAST mismatch");
       // Apply WSTRB byte by byte so disabled byte lanes preserve their previous contents.
       if (is_address_in_memory(write_address)) begin
+        $display("MEMORY_INFO [%0.3f ns] S%0d WRITE addr=%08h ID=%h OLD=%08h WDATA=%08h WSTRB=%04b",
+                 $realtime,write_address[31:30],write_address,write_command.transaction_id,memory[write_address[11:2]],connected_interface.WDATA,connected_interface.WSTRB);
         for (int byte_number=0; byte_number<4; byte_number++)
           if (connected_interface.WSTRB[byte_number])
             memory[write_address[11:2]][8*byte_number +: 8]=connected_interface.WDATA[8*byte_number +: 8];
-      end else response_code=SLVERR;
+        $display("MEMORY_INFO [%0.3f ns] S%0d WRITE addr=%08h NEW=%08h",
+                 $realtime,write_address[31:30],write_address,memory[write_address[11:2]]);
+      end else begin
+        response_code=SLVERR;
+        $display("MEMORY_INFO [%0.3f ns] S%0d WRITE addr=%08h outside implemented memory; BRESP=SLVERR",
+                 $realtime,write_address[31:30],write_address);
+      end
       remaining_write_beats--;
       // Generate a single B response only after the last write beat.
       if (remaining_write_beats==0) begin
@@ -168,3 +178,4 @@ class axi_slave_model;
     end
   endtask
 endclass
+

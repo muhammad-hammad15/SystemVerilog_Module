@@ -1,0 +1,2 @@
+#e1(07Dec2026:12:55:57): source ./xcelium_testselect.d/env.d/env.history.07Dec2026_12_55_57
+s1(07Dec2026:12:55:57):  xrun -64bit -sv -clean -xmlibdirname xcelium_testselect.d -f files.f -top tb_axi_interconnect -access +rwc -licqueue +TESTCASE=3 +WAVEFILE=TC03.vcd -l ../results/TC03.log 

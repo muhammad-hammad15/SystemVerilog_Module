@@ -1,0 +1,173 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Dec 07, 2026 at 12:55:57 UTC
+xrun
+	-64bit
+	-sv
+	-clean
+	-xmlibdirname xcelium_testselect.d
+	-f files.f
+		+incdir+../classes
+		+incdir+../tb
+		../classes/axi_types_pkg.sv
+		../interfaces/axi_master_if.sv
+		../interfaces/axi_slave_if.sv
+		../classes/axi_model_pkg.sv
+		../tb/axi_tb_pkg.sv
+		../tb/tb_axi_interconnect.sv
+	-top tb_axi_interconnect
+	-access +rwc
+	-licqueue
+	+TESTCASE=4
+	+WAVEFILE=TC04.vcd
+	-l ../results/TC04.log
+
+   User defined plus("+") options:
+	+TESTCASE=4
+	+WAVEFILE=TC04.vcd
+
+xrun: *N,CLEAN: Removing existing directory ./xcelium_testselect.d.
+file: ../classes/axi_types_pkg.sv
+	package worklib.axi_types_pkg:sv
+		errors: 0, warnings: 0
+file: ../interfaces/axi_master_if.sv
+	interface worklib.axi_master_if:sv
+		errors: 0, warnings: 0
+file: ../interfaces/axi_slave_if.sv
+	interface worklib.axi_slave_if:sv
+		errors: 0, warnings: 0
+file: ../classes/axi_model_pkg.sv
+	package worklib.axi_model_pkg:sv
+		errors: 0, warnings: 0
+file: ../tb/axi_tb_pkg.sv
+	package worklib.axi_tb_pkg:sv
+		errors: 0, warnings: 0
+file: ../tb/tb_axi_interconnect.sv
+	module worklib.tb_axi_interconnect:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+	Top level design units:
+		worklib.axi_types_pkg:sv (package)
+		worklib.axi_model_pkg:sv (package)
+		worklib.axi_tb_pkg:sv (package)
+		worklib.tb_axi_interconnect:sv (module)
+		Caching library 'worklib' ....... Done
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.tb_axi_interconnect:sv <0x027768cc>
+			streams:  44, words: 176634
+		worklib.axi_model_pkg:sv <0x417a7137>
+			streams:  64, words: 81534
+		worklib.axi_tb_pkg:sv <0x12f2fb25>
+			streams:  30, words: 112112
+		worklib.axi_types_pkg:sv <0x7ee91daa>
+			streams:   1, words:   645
+		worklib.axi_slave_if:sv <0x5d4adda4>
+			streams:  25, words: 38999
+		worklib.axi_master_if:sv <0x7a34e2f0>
+			streams:  25, words: 38999
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                     Instances  Unique
+		Modules:                     1       1
+		Interfaces:                  8       2
+		Verilog packages:            3       3
+		Registers:                 949     427
+		Scalar wires:                4       -
+		Named events:               40      10
+		Always blocks:             169      43
+		Initial blocks:             52      19
+		Parallel blocks:             8       8
+		Pseudo assignments:          2       -
+		Assertions:                 40      10
+		SV Class declarations:       8       8
+		SV Class specializations:    8       8
+		Process Clocks:             40       8
+		Simulation timescale:      1ps
+	Writing initial simulation snapshot: worklib.tb_axi_interconnect:sv
+Loading snapshot worklib.tb_axi_interconnect:sv .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+SETUP TC04: initial reset
+RESET_INFO [11.000 ns] TC00 ARESETn=0; hold for three rising edges
+RESET_INFO [41.000 ns] port=0 expected all 0 actual M_BVALID=0 M_RVALID=0 S_AWVALID=0 S_WVALID=0 S_ARVALID=0 result=PASS
+RESET_INFO [41.000 ns] port=1 expected all 0 actual M_BVALID=0 M_RVALID=0 S_AWVALID=0 S_WVALID=0 S_ARVALID=0 result=PASS
+RESET_INFO [41.000 ns] port=2 expected all 0 actual M_BVALID=0 M_RVALID=0 S_AWVALID=0 S_WVALID=0 S_ARVALID=0 result=PASS
+RESET_INFO [41.000 ns] port=3 expected all 0 actual M_BVALID=0 M_RVALID=0 S_AWVALID=0 S_WVALID=0 S_ARVALID=0 result=PASS
+RESET_INFO [41.000 ns] TC00 ARESETn=1; reset released
+START TC04 [55.000 ns]
+TEST_INFO TC04: Write round-robin contention
+RESET_INFO [61.000 ns] TC04 ARESETn=0; hold for three rising edges
+RESET_INFO [91.000 ns] port=0 expected all 0 actual M_BVALID=0 M_RVALID=0 S_AWVALID=0 S_WVALID=0 S_ARVALID=0 result=PASS
+RESET_INFO [91.000 ns] port=1 expected all 0 actual M_BVALID=0 M_RVALID=0 S_AWVALID=0 S_WVALID=0 S_ARVALID=0 result=PASS
+RESET_INFO [91.000 ns] port=2 expected all 0 actual M_BVALID=0 M_RVALID=0 S_AWVALID=0 S_WVALID=0 S_ARVALID=0 result=PASS
+RESET_INFO [91.000 ns] port=3 expected all 0 actual M_BVALID=0 M_RVALID=0 S_AWVALID=0 S_WVALID=0 S_ARVALID=0 result=PASS
+RESET_INFO [91.000 ns] TC04 ARESETn=1; reset released
+AXI_INFO [115.000 ns] TC04 M0 AW VALID=1 READY=1 AWADDR=00000100 AWID=0 AWLEN=0 BEATS=1 AWBURST=01 AWLOCK=00 AWCACHE=0 AWPROT=000
+AXI_INFO [115.000 ns] TC04 M0 W VALID=1 READY=1 WDATA=00000010 WSTRB=1111 WLAST=1
+AXI_INFO [115.000 ns] TC04 M1 AW VALID=1 READY=1 AWADDR=00000104 AWID=1 AWLEN=0 BEATS=1 AWBURST=01 AWLOCK=00 AWCACHE=0 AWPROT=000
+AXI_INFO [115.000 ns] TC04 M1 W VALID=1 READY=1 WDATA=00000011 WSTRB=1111 WLAST=1
+AXI_INFO [115.000 ns] TC04 M2 AW VALID=1 READY=1 AWADDR=00000108 AWID=2 AWLEN=0 BEATS=1 AWBURST=01 AWLOCK=00 AWCACHE=0 AWPROT=000
+AXI_INFO [115.000 ns] TC04 M2 W VALID=1 READY=1 WDATA=00000012 WSTRB=1111 WLAST=1
+AXI_INFO [115.000 ns] TC04 M3 AW VALID=1 READY=1 AWADDR=0000010c AWID=3 AWLEN=0 BEATS=1 AWBURST=01 AWLOCK=00 AWCACHE=0 AWPROT=000
+AXI_INFO [115.000 ns] TC04 M3 W VALID=1 READY=1 WDATA=00000013 WSTRB=1111 WLAST=1
+AXI_INFO [125.000 ns] TC04 S0 AW VALID=1 READY=1 AWADDR=00000100 AWID=0 AWLEN=0 BEATS=1 AWBURST=01 AWLOCK=00 AWCACHE=0 AWPROT=000
+AXI_INFO [135.000 ns] TC04 S0 W VALID=1 READY=1 WDATA=00000010 WSTRB=1111 WLAST=1
+MEMORY_INFO [135.000 ns] S0 WRITE addr=00000100 ID=0 OLD=00000000 WDATA=00000010 WSTRB=1111
+MEMORY_INFO [135.000 ns] S0 WRITE addr=00000100 NEW=00000010
+AXI_INFO [145.000 ns] TC04 S0 B VALID=1 READY=1 BID=0 BRESP=00
+AXI_INFO [155.000 ns] TC04 M0 B VALID=1 READY=1 BID=0 BRESP=00
+AXI_INFO [155.000 ns] TC04 S0 AW VALID=1 READY=1 AWADDR=00000104 AWID=1 AWLEN=0 BEATS=1 AWBURST=01 AWLOCK=00 AWCACHE=0 AWPROT=000
+CHECK_INFO [155.000 ns] M0 B expected BID=0 BRESP=00 actual BID=0 BRESP=00 result=PASS
+AXI_INFO [165.000 ns] TC04 S0 W VALID=1 READY=1 WDATA=00000011 WSTRB=1111 WLAST=1
+MEMORY_INFO [165.000 ns] S0 WRITE addr=00000104 ID=1 OLD=00000000 WDATA=00000011 WSTRB=1111
+MEMORY_INFO [165.000 ns] S0 WRITE addr=00000104 NEW=00000011
+AXI_INFO [175.000 ns] TC04 S0 B VALID=1 READY=1 BID=1 BRESP=00
+AXI_INFO [185.000 ns] TC04 S0 AW VALID=1 READY=1 AWADDR=00000108 AWID=2 AWLEN=0 BEATS=1 AWBURST=01 AWLOCK=00 AWCACHE=0 AWPROT=000
+AXI_INFO [185.000 ns] TC04 M1 B VALID=1 READY=1 BID=1 BRESP=00
+CHECK_INFO [185.000 ns] M1 B expected BID=1 BRESP=00 actual BID=1 BRESP=00 result=PASS
+AXI_INFO [195.000 ns] TC04 S0 W VALID=1 READY=1 WDATA=00000012 WSTRB=1111 WLAST=1
+MEMORY_INFO [195.000 ns] S0 WRITE addr=00000108 ID=2 OLD=00000000 WDATA=00000012 WSTRB=1111
+MEMORY_INFO [195.000 ns] S0 WRITE addr=00000108 NEW=00000012
+AXI_INFO [205.000 ns] TC04 S0 B VALID=1 READY=1 BID=2 BRESP=00
+AXI_INFO [215.000 ns] TC04 S0 AW VALID=1 READY=1 AWADDR=0000010c AWID=3 AWLEN=0 BEATS=1 AWBURST=01 AWLOCK=00 AWCACHE=0 AWPROT=000
+AXI_INFO [215.000 ns] TC04 M2 B VALID=1 READY=1 BID=2 BRESP=00
+CHECK_INFO [215.000 ns] M2 B expected BID=2 BRESP=00 actual BID=2 BRESP=00 result=PASS
+AXI_INFO [225.000 ns] TC04 S0 W VALID=1 READY=1 WDATA=00000013 WSTRB=1111 WLAST=1
+MEMORY_INFO [225.000 ns] S0 WRITE addr=0000010c ID=3 OLD=00000000 WDATA=00000013 WSTRB=1111
+MEMORY_INFO [225.000 ns] S0 WRITE addr=0000010c NEW=00000013
+AXI_INFO [235.000 ns] TC04 S0 B VALID=1 READY=1 BID=3 BRESP=00
+AXI_INFO [245.000 ns] TC04 M3 B VALID=1 READY=1 BID=3 BRESP=00
+CHECK_INFO [245.000 ns] M3 B expected BID=3 BRESP=00 actual BID=3 BRESP=00 result=PASS
+CHECK_INFO TC04 AW grant_index=0 expected_ID=0 actual_ID=0 result=PASS
+CHECK_INFO TC04 AW grant_index=1 expected_ID=1 actual_ID=1 result=PASS
+CHECK_INFO TC04 AW grant_index=2 expected_ID=2 actual_ID=2 result=PASS
+CHECK_INFO TC04 AW grant_index=3 expected_ID=3 actual_ID=3 result=PASS
+TEST_COUNT TC04 M0 accepted: AW=1 W=1 B=1 AR=0 R=0
+TEST_COUNT TC04 M0 stalled_cycles: AW=0 W=0 B=0 AR=0 R=0
+TEST_COUNT TC04 S0 accepted: AW=4 W=4 B=4 AR=0 R=0
+TEST_COUNT TC04 S0 stalled_cycles: AW=0 W=0 B=0 AR=0 R=0
+TEST_COUNT TC04 M1 accepted: AW=1 W=1 B=1 AR=0 R=0
+TEST_COUNT TC04 M1 stalled_cycles: AW=0 W=0 B=0 AR=0 R=0
+TEST_COUNT TC04 S1 accepted: AW=0 W=0 B=0 AR=0 R=0
+TEST_COUNT TC04 S1 stalled_cycles: AW=0 W=0 B=0 AR=0 R=0
+TEST_COUNT TC04 M2 accepted: AW=1 W=1 B=1 AR=0 R=0
+TEST_COUNT TC04 M2 stalled_cycles: AW=0 W=0 B=0 AR=0 R=0
+TEST_COUNT TC04 S2 accepted: AW=0 W=0 B=0 AR=0 R=0
+TEST_COUNT TC04 S2 stalled_cycles: AW=0 W=0 B=0 AR=0 R=0
+TEST_COUNT TC04 M3 accepted: AW=1 W=1 B=1 AR=0 R=0
+TEST_COUNT TC04 M3 stalled_cycles: AW=0 W=0 B=0 AR=0 R=0
+TEST_COUNT TC04 S3 accepted: AW=0 W=0 B=0 AR=0 R=0
+TEST_COUNT TC04 S3 stalled_cycles: AW=0 W=0 B=0 AR=0 R=0
+TEST_SUMMARY TC04 successful_B_checks=4 successful_R_beat_checks=0 (counts include any in-test setup traffic)
+PASS TC04 Write round-robin contention [250.000 ns]
+CHECK_INFO final port=0 all five queues empty; write/read FSMs idle result=PASS
+CHECK_INFO final port=1 all five queues empty; write/read FSMs idle result=PASS
+CHECK_INFO final port=2 all five queues empty; write/read FSMs idle result=PASS
+CHECK_INFO final port=3 all five queues empty; write/read FSMs idle result=PASS
+SELECTED_TEST=TC04
+TEST_RESULT=PASS SV_TESTS=1/1
+Simulation complete via $finish(1) at time 265 NS + 0
+../tb/tb_axi_interconnect.sv:586     $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Dec 07, 2026 at 12:55:58 UTC  (total: 00:00:01)
